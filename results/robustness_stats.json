@@ -1,0 +1,12 @@
+{
+ "garages": 30,
+ "naive_seeds_each": 5,
+ "pct_less_time": 30.81491773060823,
+ "pct_less_dist": 44.39062836305503,
+ "ai_better_time_in": 29,
+ "ai_better_dist_in": 30,
+ "per_garage_pct_time_min": -11.889659241776076,
+ "per_garage_pct_time_max": 57.2615219721329,
+ "mean_naive_backtracks": 14.366666666666667,
+ "mean_ai_backtracks": 0
+}
