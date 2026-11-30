@@ -1,0 +1,68 @@
+{
+ "scenarios": 100,
+ "horizon_ticks": 15,
+ "wins": 50,
+ "losses": 4,
+ "ties": 46,
+ "scenarios_where_prediction_changed_a_choice": 55,
+ "wins_among_those": 50,
+ "losses_among_those": 4,
+ "ties_among_those": 1,
+ "mean_avg_ttp_nearest": 5.047142857142857,
+ "mean_avg_ttp_predict": 4.45,
+ "mean_gain_ticks": 0.5971428571428571,
+ "pct_gain": 11.831304840079248,
+ "calibration": [
+  {
+   "bin": "0.0-0.1",
+   "n": 3852,
+   "observed": 0.06568016614745587
+  },
+  {
+   "bin": "0.1-0.2",
+   "n": 6356,
+   "observed": 0.15701699181875392
+  },
+  {
+   "bin": "0.2-0.3",
+   "n": 7869,
+   "observed": 0.2563222772906341
+  },
+  {
+   "bin": "0.3-0.4",
+   "n": 8345,
+   "observed": 0.35326542840023967
+  },
+  {
+   "bin": "0.4-0.5",
+   "n": 6673,
+   "observed": 0.4299415555222539
+  },
+  {
+   "bin": "0.5-0.6",
+   "n": 4166,
+   "observed": 0.5052808449351897
+  },
+  {
+   "bin": "0.6-0.7",
+   "n": 2063,
+   "observed": 0.6063984488608822
+  },
+  {
+   "bin": "0.7-0.8",
+   "n": 652,
+   "observed": 0.6503067484662577
+  },
+  {
+   "bin": "0.8-0.9",
+   "n": 24,
+   "observed": 0.8333333333333334
+  },
+  {
+   "bin": "0.9-1.0",
+   "n": 0,
+   "observed": null
+  }
+ ],
+ "history_stays": 23136
+}
