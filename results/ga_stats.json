@@ -1,0 +1,59 @@
+{
+ "batches": 30,
+ "cars_per_batch": 8,
+ "candidate_spaces": 45,
+ "generations": 100,
+ "mean_cost_greedy": 343.43333333333334,
+ "mean_cost_ga": 297.25,
+ "pct_better": 13.447539551586917,
+ "ga_beats_greedy": 30,
+ "parts_greedy": {
+  "drive": 68.63333333333334,
+  "congestion": 71.6,
+  "walk": 111.6
+ },
+ "parts_ga": {
+  "drive": 73.1,
+  "congestion": 58.9,
+  "walk": 90.53333333333333
+ },
+ "first_gen_best_fitness": -588.1166666666667,
+ "last_gen_best_fitness": -297.25,
+ "simulation": {
+  "naive (mean of 30 seeds)": {
+   "avg_ttp": 33.71944444444444,
+   "avg_dist": 29.694444444444446,
+   "avg_walk": 15.252777777777778
+  },
+  "ai nearest": {
+   "avg_ttp": 30.666666666666668,
+   "avg_dist": 24.791666666666668,
+   "avg_walk": 14.041666666666666
+  },
+  "ai + GA": {
+   "avg_ttp": 31.416666666666668,
+   "avg_dist": 26.25,
+   "avg_walk": 9.416666666666666
+  }
+ },
+ "sim_batches": [
+  {
+   "tick": 0,
+   "cars": 8,
+   "ga_cost": 357.5,
+   "greedy_cost": 394.0
+  },
+  {
+   "tick": 30,
+   "cars": 8,
+   "ga_cost": 870.0,
+   "greedy_cost": 906.5
+  },
+  {
+   "tick": 60,
+   "cars": 8,
+   "ga_cost": 1271.5,
+   "greedy_cost": 1288.0
+  }
+ ]
+}
