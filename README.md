@@ -1,6 +1,6 @@
 # Smart Parking AI (v2)
 
-> v2 builds on the submitted version (kept unchanged in `src/simulate.py`, `scenarios/garage_01.txt`). New: naive-vs-AI side-by-side run, multi-floor garage with ramps, a prediction layer, a genetic-algorithm allocator, a dashboard and slide-ready video. Every number below comes from `./make_all.sh`.
+> v2 builds on the submitted version (kept unchanged in `src/simulate.py`, `scenarios/garage_01.txt`). New: naive-vs-AI side-by-side run, multi-floor garage with ramps, a prediction layer, a genetic-algorithm allocator, a dashboard and slide-ready video. Every number below comes from `./make_all.sh`. Plot and video files are generated locally by that script and are not included in this repository.
 
 **CS313 - Artificial Intelligence - Course Project** (simulation-based, 4 weeks)
 
@@ -17,7 +17,7 @@ guides it there by the shortest route, re-routing live as the garage changes.
 | 3 | Omar Elbakry Yehia Elbakry | Uninformed search (BFS, UCS) |
 | 4 | Omar Abdelaziem Mohammed Soliman | Informed search (Greedy, A*) and the heuristic |
 | 5 | Mazen Nabil Mohammed Elrasi | Simulation and visualization (animation, live metrics panel) |
-| 6 | Eslam Gamal Borhamy Elbana | Live re-routing and multi-car coordination |
+| 6 | Eslam Gamal Elbana | Live re-routing and multi-car coordination |
 | 7 | Ziad Amir Mohammed Reda | Metrics, comparison plots and the GA layer |
 
 ## 1. Problem and today's natural logic
@@ -170,14 +170,14 @@ Turns (AI vs naive mean): garage_02 52 vs 88, garage_03 91 vs 136, garage_05 67 
 The saving depends on how full the garage is: it is large when free spaces are far away and the naive driver has to hunt,
 and small in `garage_05` where free spaces are plentiful. In one of the 30 random garages the AI was 12% slower than naive (see `results/robustness_stats.json`).
 
-Media: `results/sidebyside.mp4` / `.gif`, `results/multifloor_sbs.mp4` / `.gif`. Each has a live metrics strip under each panel
+Locally generated media: `results/sidebyside.mp4` / `.gif`, `results/multifloor_sbs.mp4` / `.gif`. Each has a live metrics strip under each panel
 (time to park per car, distance, turns, backtracks, running totals) and the final summary line.
 
 ### 10.2 Multi-floor garage
 
 Floors are separate grids joined by ramp cells (cost 4 per step), and the search code is unchanged: `MultiProblem` only changes
 `actions`/`heuristic` (Manhattan plus 4 per floor, admissible). `python -m tests.test_search` checks that UCS and A* costs equal an
-independent Dijkstra for 33 targets across 3 floors. On `garage_03_multifloor`, with the ground floor full, the AI parked 12 cars on floor 1 and 12 on floor 2 (`results/multifloor_route.png` shows routes crossing ramps).
+independent Dijkstra for 33 targets across 3 floors. On `garage_03_multifloor`, with the ground floor full, the AI parked 12 cars on floor 1 and 12 on floor 2 (the locally generated `results/multifloor_route.png` shows routes crossing ramps).
 
 | Algorithm (3-floor garage, 24 cars) | Cells explored | Total driven cost |
 |---|---:|---:|
@@ -194,9 +194,9 @@ Single-floor `garage_02_busy`: BFS 1793 / UCS 1812 / Greedy 684 / A* 1072 cells,
 `src/predict.py` learns, per space, how long cars stay from a synthetic history of arrivals and departures (23,136 stays; spaces near the entrance
 turn over faster than far ones). For an occupied space with age `a` it estimates P(frees within N ticks | occupied for `a`), smoothed with the garage-wide distribution.
 The AI compares a free but far space with an occupied nearer one that will probably free by the time the car arrives, and waits up to 8 ticks beside it.
-The heat overlay (orange tint on occupied spaces, stronger = more likely to free within 15 ticks) is in `results/prediction_sbs.mp4`.
+The locally generated prediction video uses a heat overlay (orange tint on occupied spaces, stronger = more likely to free within 15 ticks).
 
-- Calibration on a held-out history is close to the diagonal (e.g. predicted 0.3-0.4 vs observed 0.35, 0.5-0.6 vs 0.51; `results/prediction.png`).
+- Calibration on a held-out history is close to the diagonal (e.g. predicted 0.3-0.4 vs observed 0.35, 0.5-0.6 vs 0.51; the locally generated calibration plot).
 - Over 100 random crowded garages with a burst of arrivals, prediction beat pure-nearest on average time to park in **50**, tied in 46, lost in 4.
   Mean time to park 5.05 -> 4.45 ticks (12% lower). It changed a decision in 55 of the 100; it won 50 of those.
 - Caveat: the history and the test garages come from the same dwell model, so this measures the layer, not real-world accuracy.
@@ -207,7 +207,7 @@ The heat overlay (orange tint on occupied spaces, stronger = more likely to free
 
 `src/ga.py`: a chromosome gives each car in a batch a distinct space; fitness is -(driving distance + 1.5 x congestion + 1.5 x walking distance to the car's destination),
 with tournament selection, distinctness-preserving crossover, swap/re-pick mutation and elitism. The population starts random (the nearest-first answer is not injected).
-`results/ga_fitness.png` plots best and average fitness per generation.
+The locally generated fitness plot shows best and average fitness per generation.
 
 Over 30 random batches (8 cars, 45 free spaces, 3 floors) the GA beat nearest-first assignment in 30/30, with total cost 343 -> 297 (13% lower):
 driving +4.5, congestion -12.7, walking -21.
@@ -217,9 +217,8 @@ so "AI + prediction + GA" equals "AI + GA" on this scenario.
 
 ### 10.5 Dashboard
 
-`results/dashboard.png`: occupancy over time, average time to park, distance, algorithm comparison, prediction wins, GA curve.
-Slide video: `results/showcase.mp4` (3 floors, three waves, GA allocation, destination stars; 6% less time, 13% less distance in that run).
-For a first slide, `sidebyside.mp4` is the clearest. Summary stats per run are in `results/*_stats.json`.
+The locally generated dashboard plots occupancy over time, average time to park, distance, algorithm comparison, prediction wins, and the GA curve.
+Locally generated slide video: `results/showcase.mp4` (3 floors, three waves, GA allocation, destination stars; 6% less time, 13% less distance in that run). The side-by-side video is clearest for a first slide. Summary stats per run are written to `results/*_stats.json`.
 
 ### 10.6 Original single-floor result (unchanged)
 
