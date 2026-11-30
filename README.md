@@ -17,7 +17,7 @@ guides it there by the shortest route, re-routing live as the garage changes.
 | 3 | Omar Elbakry Yehia Elbakry | Uninformed search (BFS, UCS) |
 | 4 | Omar Abdelaziem Mohammed Soliman | Informed search (Greedy, A*) and the heuristic |
 | 5 | Mazen Nabil Mohammed Elrasi | Simulation and visualization (animation, live metrics panel) |
-| 6 | Eslam Gamal Elbana | Live re-routing and multi-car coordination |
+| 6 | Eslam Gamal Borhamy Elbana | Live re-routing and multi-car coordination |
 | 7 | Ziad Amir Mohammed Reda | Metrics, comparison plots and the GA layer |
 
 ## 1. Problem and today's natural logic
